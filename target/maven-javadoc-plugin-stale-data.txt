@@ -1,0 +1,50 @@
+@options
+@packages
+-encoding
+'UTF-8'
+-protected
+-source
+'17'
+-sourcepath
+'C:/Users/edenc/Downloads/SmartTask/src/main/java'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/edenc/Downloads/SmartTask/target/site/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'SmartTask 1.0.0 API'
+-use
+-version
+-windowtitle
+'SmartTask 1.0.0 API'
+com.smarttask.exception
+com.smarttask.model
+com.smarttask.service
+com.smarttask.ui
+C:\Users\edenc\Downloads\SmartTask\src\main\java = 1773180470574
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\allclasses-index.html = 1773182031010
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\allpackages-index.html = 1773182031013
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\copy.svg = 1773182031055
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\element-list = 1773182030845
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\help-doc.html = 1773182031049
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\index-all.html = 1773182031038
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\index.html = 1773182030994
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\link.svg = 1773182031056
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\member-search-index.js = 1773182031020
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\module-search-index.js = 1773182031014
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\overview-summary.html = 1773182031043
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\overview-tree.html = 1773182030988
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\package-search-index.js = 1773182031015
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\script.js = 1773182031053
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\search-page.js = 1773182031065
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\search.html = 1773182031041
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\search.js = 1773182031061
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\serialized-form.html = 1773182030900
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\stylesheet.css = 1773182031052
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\tag-search-index.js = 1773182031021
+C:\Users\edenc\Downloads\SmartTask\target\site\apidocs\type-search-index.js = 1773182031018
