@@ -1,0 +1,8 @@
+com\smarttask\model\Tarea.class
+com\smarttask\model\TareaUrgente.class
+com\smarttask\ui\SmartTaskApp.class
+com\smarttask\exception\TareaNoEncontradaException.class
+com\smarttask\service\GestorTareas.class
+com\smarttask\service\Accionable.class
+com\smarttask\model\Prioridad.class
+com\smarttask\model\TareaNormal.class

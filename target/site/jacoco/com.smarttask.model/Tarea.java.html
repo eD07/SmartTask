@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tarea.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartTask</a> &gt; <a href="index.source.html" class="el_package">com.smarttask.model</a> &gt; <span class="el_source">Tarea.java</span></div><h1>Tarea.java</h1><pre class="source lang-java linenums">package com.smarttask.model;
+
+import java.util.Objects;
+
+/**
+ * Clase abstracta base para modelar una tarea dentro de SmartTask.
+ *
+ * &lt;p&gt;Contiene los datos comunes a cualquier tipo de tarea y el comportamiento
+ * básico asociado a su gestión.&lt;/p&gt;
+ */
+public abstract class Tarea {
+
+    private final int id;
+    private String nombre;
+    private Prioridad prioridad;
+    private boolean completada;
+
+    /**
+     * Construye una tarea con sus datos iniciales.
+     *
+     * @param id identificador único de la tarea.
+     * @param nombre nombre o descripción breve de la tarea.
+     * @param prioridad nivel de prioridad de la tarea.
+     */
+<span class="fc" id="L25">    protected Tarea(int id, String nombre, Prioridad prioridad) {</span>
+<span class="fc" id="L26">        validarNombre(nombre);</span>
+<span class="fc" id="L27">        this.id = id;</span>
+<span class="fc" id="L28">        this.nombre = nombre.trim();</span>
+<span class="fc" id="L29">        this.prioridad = Objects.requireNonNull(prioridad, &quot;La prioridad no puede ser nula.&quot;);</span>
+<span class="fc" id="L30">        this.completada = false;</span>
+<span class="fc" id="L31">    }</span>
+
+    /**
+     * Devuelve el tipo concreto de la tarea.
+     *
+     * @return nombre del tipo de tarea.
+     */
+    public abstract String getTipo();
+
+    /**
+     * Marca la tarea como completada.
+     */
+    public void marcarComoCompletada() {
+<span class="fc" id="L44">        this.completada = true;</span>
+<span class="fc" id="L45">    }</span>
+
+    /**
+     * Indica si la tarea se encuentra completada.
+     *
+     * @return {@code true} si está completada.
+     */
+    public boolean estaCompletada() {
+<span class="fc" id="L53">        return completada;</span>
+    }
+
+    /**
+     * Devuelve el identificador de la tarea.
+     *
+     * @return id único.
+     */
+    public int getId() {
+<span class="fc" id="L62">        return id;</span>
+    }
+
+    /**
+     * Devuelve el nombre de la tarea.
+     *
+     * @return nombre actual.
+     */
+    public String getNombre() {
+<span class="fc" id="L71">        return nombre;</span>
+    }
+
+    /**
+     * Actualiza el nombre de la tarea.
+     *
+     * @param nombre nuevo nombre.
+     */
+    public void setNombre(String nombre) {
+<span class="fc" id="L80">        validarNombre(nombre);</span>
+<span class="fc" id="L81">        this.nombre = nombre.trim();</span>
+<span class="fc" id="L82">    }</span>
+
+    /**
+     * Devuelve la prioridad de la tarea.
+     *
+     * @return prioridad actual.
+     */
+    public Prioridad getPrioridad() {
+<span class="fc" id="L90">        return prioridad;</span>
+    }
+
+    /**
+     * Actualiza la prioridad de la tarea.
+     *
+     * @param prioridad nueva prioridad.
+     */
+    public void setPrioridad(Prioridad prioridad) {
+<span class="fc" id="L99">        this.prioridad = Objects.requireNonNull(prioridad, &quot;La prioridad no puede ser nula.&quot;);</span>
+<span class="fc" id="L100">    }</span>
+
+    /**
+     * Genera una representación legible para consola.
+     *
+     * @return cadena con los datos de la tarea.
+     */
+    public String toDisplayString() {
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">        String estado = completada ? &quot;COMPLETADA&quot; : &quot;ACTIVA&quot;;</span>
+<span class="fc" id="L109">        return String.format(&quot;ID: %d | Tipo: %s | Nombre: %s | Prioridad: %s | Estado: %s&quot;,</span>
+<span class="fc" id="L110">                id, getTipo(), nombre, prioridad, estado);</span>
+    }
+
+    private void validarNombre(String nombre) {
+<span class="pc bpc" id="L114" title="1 of 4 branches missed.">        if (nombre == null || nombre.trim().isEmpty()) {</span>
+<span class="fc" id="L115">            throw new IllegalArgumentException(&quot;El nombre de la tarea no puede estar vacío.&quot;);</span>
+        }
+<span class="fc" id="L117">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

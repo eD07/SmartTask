@@ -1,0 +1,8 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+SmartTask,com.smarttask.service,GestorTareas,6,149,2,6,1,38,2,17,0,15
+SmartTask,com.smarttask.ui,SmartTaskApp,317,0,23,0,100,0,28,0,13,0
+SmartTask,com.smarttask.model,Tarea,2,100,2,4,0,24,2,11,0,10
+SmartTask,com.smarttask.model,TareaNormal,0,8,0,0,0,3,0,2,0,2
+SmartTask,com.smarttask.model,Prioridad,15,21,4,0,5,4,4,1,1,1
+SmartTask,com.smarttask.model,TareaUrgente,0,8,0,0,0,3,0,2,0,2
+SmartTask,com.smarttask.exception,TareaNoEncontradaException,0,4,0,0,0,2,0,1,0,1

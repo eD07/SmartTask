@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SmartTaskApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">SmartTask</a> &gt; <a href="index.source.html" class="el_package">com.smarttask.ui</a> &gt; <span class="el_source">SmartTaskApp.java</span></div><h1>SmartTaskApp.java</h1><pre class="source lang-java linenums">package com.smarttask.ui;
+
+import java.util.List;
+import java.util.Scanner;
+
+import com.smarttask.exception.TareaNoEncontradaException;
+import com.smarttask.model.Prioridad;
+import com.smarttask.model.Tarea;
+import com.smarttask.model.TareaNormal;
+import com.smarttask.model.TareaUrgente;
+import com.smarttask.service.GestorTareas;
+
+/**
+ * Punto de entrada de la aplicación SmartTask.
+ *
+ * &lt;p&gt;
+ * Gestiona la interacción por consola y delega la lógica de negocio en
+ * {@link GestorTareas}.
+ * &lt;/p&gt;
+ *
+ * @author OpenAI
+ * @version 1.0.0
+ */
+public final class SmartTaskApp {
+
+    private SmartTaskApp() {
+        // Evita instanciación.
+    }
+
+    /**
+     * Método principal de ejecución.
+     *
+     * @param args argumentos de línea de comandos.
+     */
+    public static void main(String[] args) {
+<span class="nc" id="L36">        GestorTareas gestorTareas = new GestorTareas();</span>
+<span class="nc" id="L37">        try (Scanner scanner = new Scanner(System.in)) {</span>
+<span class="nc" id="L38">            boolean salir = false;</span>
+
+<span class="nc bnc" id="L40" title="All 2 branches missed.">            while (!salir) {</span>
+<span class="nc" id="L41">                mostrarMenuPrincipal();</span>
+<span class="nc" id="L42">                int opcion = leerEntero(scanner, &quot;Seleccione una opción: &quot;);</span>
+
+<span class="nc bnc" id="L44" title="All 8 branches missed.">                switch (opcion) {</span>
+<span class="nc" id="L45">                    case 1 -&gt; agregarTarea(scanner, gestorTareas);</span>
+<span class="nc" id="L46">                    case 2 -&gt; mostrarListado(&quot;TAREAS ACTIVAS&quot;, gestorTareas.listarActivas());</span>
+<span class="nc" id="L47">                    case 3 -&gt; mostrarListado(&quot;TAREAS COMPLETADAS&quot;, gestorTareas.listarCompletadas());</span>
+<span class="nc" id="L48">                    case 4 -&gt; marcarTarea(scanner, gestorTareas);</span>
+<span class="nc" id="L49">                    case 5 -&gt; eliminarTarea(scanner, gestorTareas);</span>
+<span class="nc" id="L50">                    case 6 -&gt; mostrarListado(&quot;TODAS LAS TAREAS&quot;, gestorTareas.listarTodas());</span>
+                    case 0 -&gt; {
+<span class="nc" id="L52">                        System.out.println(&quot;Saliendo de SmartTask. Hasta luego.&quot;);</span>
+<span class="nc" id="L53">                        salir = true;</span>
+<span class="nc" id="L54">                    }</span>
+<span class="nc" id="L55">                    default -&gt; System.out.println(&quot;Opción inválida. Intente nuevamente.&quot;);</span>
+                }
+<span class="nc" id="L57">            }</span>
+        }
+<span class="nc" id="L59">    }</span>
+
+    private static void mostrarMenuPrincipal() {
+<span class="nc" id="L62">        System.out.println(&quot;\n========== SMARTTASK ==========&quot;);</span>
+<span class="nc" id="L63">        System.out.println(&quot;1. Agregar tarea&quot;);</span>
+<span class="nc" id="L64">        System.out.println(&quot;2. Listar tareas activas&quot;);</span>
+<span class="nc" id="L65">        System.out.println(&quot;3. Listar tareas completadas&quot;);</span>
+<span class="nc" id="L66">        System.out.println(&quot;4. Marcar tarea como completada&quot;);</span>
+<span class="nc" id="L67">        System.out.println(&quot;5. Eliminar tarea por ID&quot;);</span>
+<span class="nc" id="L68">        System.out.println(&quot;6. Listar todas las tareas&quot;);</span>
+<span class="nc" id="L69">        System.out.println(&quot;0. Salir&quot;);</span>
+<span class="nc" id="L70">        System.out.println(&quot;===============================&quot;);</span>
+<span class="nc" id="L71">    }</span>
+
+    private static void agregarTarea(Scanner scanner, GestorTareas gestorTareas) {
+<span class="nc" id="L74">        System.out.println(&quot;\n--- Agregar tarea ---&quot;);</span>
+
+<span class="nc" id="L76">        String nombre = leerTexto(scanner, &quot;Ingrese el nombre de la tarea: &quot;);</span>
+
+        // Validación de nombre duplicado antes de solicitar tipo y prioridad
+<span class="nc" id="L79">        boolean duplicada = gestorTareas.listarTodas().stream()</span>
+<span class="nc" id="L80">                .anyMatch(t -&gt; t.getNombre().equalsIgnoreCase(nombre));</span>
+
+<span class="nc bnc" id="L82" title="All 2 branches missed.">        if (duplicada) {</span>
+<span class="nc" id="L83">            System.out.println(&quot;Ya existe una tarea con ese nombre.&quot;);</span>
+<span class="nc" id="L84">            return;</span>
+        }
+    
+
+<span class="nc" id="L88">        System.out.println(&quot;Seleccione el tipo de tarea:&quot;);</span>
+<span class="nc" id="L89">        System.out.println(&quot;1. Normal&quot;);</span>
+<span class="nc" id="L90">        System.out.println(&quot;2. Urgente&quot;);</span>
+<span class="nc" id="L91">        int tipo = leerEntero(scanner, &quot;Opción: &quot;);</span>
+
+<span class="nc" id="L93">        System.out.println(&quot;Seleccione la prioridad:&quot;);</span>
+<span class="nc" id="L94">        System.out.println(&quot;1. Baja&quot;);</span>
+<span class="nc" id="L95">        System.out.println(&quot;2. Media&quot;);</span>
+<span class="nc" id="L96">        System.out.println(&quot;3. Alta&quot;);</span>
+<span class="nc" id="L97">        int opcionPrioridad = leerEntero(scanner, &quot;Opción: &quot;);</span>
+
+        try {
+<span class="nc" id="L100">            Prioridad prioridad = Prioridad.fromMenuOption(opcionPrioridad);</span>
+<span class="nc" id="L101">            int id = gestorTareas.generarSiguienteId();</span>
+<span class="nc" id="L102">            Tarea tarea = crearTareaSegunTipo(tipo, id, nombre, prioridad);</span>
+<span class="nc" id="L103">            gestorTareas.agregarTarea(tarea);</span>
+<span class="nc" id="L104">            System.out.println(&quot;Tarea agregada correctamente con ID &quot; + tarea.getId() + &quot;.&quot;);</span>
+<span class="nc" id="L105">        } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L106">            System.out.println(&quot;No fue posible agregar la tarea: &quot; + e.getMessage());</span>
+<span class="nc" id="L107">        }</span>
+<span class="nc" id="L108">    }</span>
+
+    private static Tarea crearTareaSegunTipo(int tipo, int id, String nombre, Prioridad prioridad) {
+<span class="nc bnc" id="L111" title="All 3 branches missed.">        return switch (tipo) {</span>
+<span class="nc" id="L112">            case 1 -&gt; new TareaNormal(id, nombre, prioridad);</span>
+<span class="nc" id="L113">            case 2 -&gt; new TareaUrgente(id, nombre, prioridad);</span>
+<span class="nc" id="L114">            default -&gt; throw new IllegalArgumentException(&quot;Tipo de tarea inválido.&quot;);</span>
+        };
+    }
+
+    private static void marcarTarea(Scanner scanner, GestorTareas gestorTareas) {
+<span class="nc" id="L119">        System.out.println(&quot;\n--- Marcar tarea como completada ---&quot;);</span>
+<span class="nc" id="L120">        int id = leerEntero(scanner, &quot;Ingrese el ID de la tarea: &quot;);</span>
+
+        try {
+<span class="nc" id="L123">            gestorTareas.marcarComoCompletada(id);</span>
+<span class="nc" id="L124">            System.out.println(&quot;Tarea marcada como completada.&quot;);</span>
+<span class="nc" id="L125">        } catch (TareaNoEncontradaException e) {</span>
+<span class="nc" id="L126">            System.out.println(e.getMessage());</span>
+<span class="nc" id="L127">        }</span>
+<span class="nc" id="L128">    }</span>
+
+    private static void eliminarTarea(Scanner scanner, GestorTareas gestorTareas) {
+<span class="nc" id="L131">        int id = leerEntero(scanner, &quot;Ingrese el ID de la tarea a eliminar: &quot;);</span>
+
+<span class="nc" id="L133">        gestorTareas.buscarPorId(id).ifPresentOrElse(tarea -&gt; {</span>
+<span class="nc" id="L134">            System.out.println(&quot;Tarea encontrada:&quot;);</span>
+<span class="nc" id="L135">            System.out.println(tarea.toDisplayString());</span>
+
+<span class="nc" id="L137">            System.out.print(&quot;¿Está seguro que desea eliminarla? (s/n): &quot;);</span>
+<span class="nc" id="L138">            String confirmacion = scanner.nextLine().trim().toLowerCase();</span>
+
+<span class="nc bnc" id="L140" title="All 2 branches missed.">            if (confirmacion.equals(&quot;s&quot;)) {</span>
+<span class="nc" id="L141">                gestorTareas.eliminarTarea(id);</span>
+<span class="nc" id="L142">                System.out.println(&quot;Tarea eliminada correctamente.&quot;);</span>
+            } else {
+<span class="nc" id="L144">                System.out.println(&quot;Operación cancelada.&quot;);</span>
+            }
+<span class="nc" id="L146">        }, () -&gt; System.out.println(&quot;No existe una tarea con ese ID.&quot;));</span>
+<span class="nc" id="L147">    }</span>
+
+    private static void mostrarListado(String titulo, List&lt;Tarea&gt; tareas) {
+<span class="nc" id="L150">        System.out.println(&quot;\n--- &quot; + titulo + &quot; ---&quot;);</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        if (tareas.isEmpty()) {</span>
+<span class="nc" id="L152">            System.out.println(&quot;No hay tareas para mostrar.&quot;);</span>
+<span class="nc" id="L153">            return;</span>
+        }
+
+<span class="nc" id="L156">        tareas.forEach(tarea -&gt; System.out.println(tarea.toDisplayString()));</span>
+<span class="nc" id="L157">    }</span>
+
+    private static int leerEntero(Scanner scanner, String mensaje) {
+        while (true) {
+<span class="nc" id="L161">            System.out.print(mensaje);</span>
+<span class="nc" id="L162">            String entrada = scanner.nextLine().trim();</span>
+            try {
+<span class="nc" id="L164">                int valor = Integer.parseInt(entrada);</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">                if (valor &lt;= 0) {</span>
+<span class="nc" id="L166">                    System.out.println(&quot;El número debe ser mayor que 0.&quot;);</span>
+<span class="nc" id="L167">                    continue;</span>
+                }
+<span class="nc" id="L169">                return valor;</span>
+<span class="nc" id="L170">            } catch (NumberFormatException e) {</span>
+<span class="nc" id="L171">                System.out.println(&quot;Debe ingresar un número entero válido.&quot;);</span>
+            }
+<span class="nc" id="L173">        }</span>
+    }
+
+    private static String leerTexto(Scanner scanner, String mensaje) {
+        while (true) {
+<span class="nc" id="L178">            System.out.print(mensaje);</span>
+<span class="nc" id="L179">            String texto = scanner.nextLine().trim();</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">            if (!texto.isEmpty()) {</span>
+<span class="nc" id="L181">                return texto;</span>
+            }
+<span class="nc" id="L183">            System.out.println(&quot;El texto no puede estar vacío.&quot;);</span>
+<span class="nc" id="L184">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
